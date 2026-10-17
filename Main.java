@@ -1,64 +1,53 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+
 public class Main {
-  public static void main(String[] args) {
-    String text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    
-    String bestCase = "A";
+    public static void main(String[] args) {
+      System.out.println("Unsorted Array ---------------------------------------------------");
+      ArrayList<Integer> integerList = Lab4.getList();
+      Lab4.outputList(integerList);
 
-    // * Initialize startTime here
-    long startTime = System.nanoTime();
-    int index = match(text, bestCase);
-    // * Initialize endTime here
-    long endTime = System.nanoTime();
-    // * Calculate elapsedTime here
-    long elapsedTime = endTime - startTime;
-    
-    if (index >= 0)
-      System.out.println("best-case input matched at index " + index);
-    else
-      System.out.println("best-case input unmatched");   
+      System.out.println("\n\nBubble sort results ----------------------------------------------");
+      ArrayList<Integer> bubbleSortedList = Lab4.bubbleSort(integerList);
+      Lab4.outputList(bubbleSortedList);
 
-    // * Output elapsedTime for best case
-    System.out.println("best-case elapsed time: " + elapsedTime + " nanoseconds\n");
+      System.out.println("\n\nInsertion sort results -------------------------------------------");
+      ArrayList<Integer> insertionSortedList = Lab4.insertionSort(integerList);  
+      Lab4.outputList(insertionSortedList);
+    }
+}
 
-    // * Assign worstCase pattern
-    String worstCase = "9999999999";
-    
-    // * Initialize startTime here
-    startTime = System.nanoTime();
-    index = match(text, worstCase);
-    // * Initialize endTime here
-    endTime = System.nanoTime();
-    // * Calculate elapsedTime here
-    elapsedTime = endTime - startTime;
-    
-    if (index >= 0)
-      System.out.println("worst-case input matched at index " + index);
-    else
-      System.out.println("worst-case input unmatched");  
+class Lab4 {
+  public static ArrayList<Integer> insertionSort(ArrayList<Integer> integerList) {
+    // Step 1 - Implement insertion sort algorithm here
 
-    // * Output elapsedTime for worst case (Inside main)
-    System.out.println("worst-case elapsed time: " + elapsedTime + " nanoseconds");
+    return integerList;
   }
 
-  // Return the index of the first match. -1 otherwise.
-  public static int match(String text, String pattern) {
-    for (int i = 0; i < text.length() - pattern.length() + 1; i++) {
-      if (isMatched(i, text, pattern))
-        return i;
-    }
+  public static ArrayList<Integer> bubbleSort(ArrayList<Integer> integerList) {
+    // Step 2 - Implement the bubble sort algorithm here
 
-    return -1;
+    return integerList;
   }
-  
-  // Test if pattern matches text starting at index i
-  private static boolean isMatched(int i, String text, 
-      String pattern) {
-    for (int k = 0; k < pattern.length(); k++) {
-      if (pattern.charAt(k) != text.charAt(i + k)) {
-        return false;
-      }
+
+  public static ArrayList<Integer> getList() {
+    ArrayList<Integer> integerList = new ArrayList<>();
+    String line;
+    try (BufferedReader br = new BufferedReader(new FileReader("integers.txt"))) {
+        while ((line = br.readLine()) != null) {
+            integerList.add(Integer.parseInt(line));
+        }
+    } catch (IOException e) {
+        e.printStackTrace();
     }
-    
-    return true;
+    return integerList;
+  }
+
+  public static void outputList(ArrayList<Integer> integerList) {
+    for (int i = 0; i < integerList.size(); i++) {
+        System.out.print(integerList.get(i) + " ");
+    }
   }
 }
