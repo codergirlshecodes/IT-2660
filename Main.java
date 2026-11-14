@@ -1,48 +1,33 @@
 class Main {
   public static void main(String[] args) {
+    // Use the instructions in Blackboard or instructions.md to complete Lab 6
+    MyMap<String, Integer> creditHours = new MyHashMap<>();
 
-    // Step 1 - Create a BST tree object called lab5Tree
-      BST<Integer> lab5Tree = new BST<>();
-    // Step 2 - Insert the following values: 13, 22, 36, 5, 48, 17, 39, 2, 26, 40, 29, 34, 10
-      int[] values = {13, 22, 36, 5, 48, 17, 39, 2, 26, 40, 29, 34, 10};
-      for (int val : values) {
-      lab5Tree.insert(val);
+    // Step 4: put() the required courses and credits
+    creditHours.put("IT-1025", 3);
+    creditHours.put("IT-1050", 3);
+    creditHours.put("IT-1150", 3);
+    creditHours.put("IT-2310", 3);
+    creditHours.put("IT-2320", 4);
+    creditHours.put("IT-2351", 4);
+    creditHours.put("IT-2650", 4);
+    creditHours.put("IT-2660", 4);
+    creditHours.put("IT-2030", 4);
+
+    // Step 5: Check for keys and display true or false
+    System.out.println(creditHours.containsKey("IT-1025"));
+    System.out.println(creditHours.containsKey("IT-2110"));
+
+    // Step 6: Print all of the content (key and value) of the map
+    System.out.println(creditHours);
+
+    // Step 7: Remove IT-2030 and IT-1150
+    creditHours.remove("IT-2030");
+    creditHours.remove("IT-1150");
+
+    // Step 8: Print all of the values (only value) in the map
+    for (Integer value : creditHours.values()) {
+      System.out.println(value);
     }
-    // Step 3 - Delete the value 17
-      lab5Tree.delete(17);
-    // Step 4 - Traverse and output the values using inorder (sorted)
-       System.out.print("Inorder traversal: ");
-       lab5Tree.inorder();
-       System.out.println();
-
-    // Step 5 - Traverse and output the values using postorder
-      System.out.print("Postorder traversal: ");
-      lab5Tree.postorder();
-      System.out.println();
-
-    // Step 6 - Traverse and output the values using preorder
-      System.out.print("Preorder traversal: ");
-      lab5Tree.preorder();
-      System.out.println();
-
-    // Step 7 - Display the result of a search for the value 36
-      System.out.println("Search for 36: " + lab5Tree.search(36));
-
-    // Step 8 - Display the result of a search for the value 37
-      System.out.println("Search for 37: " + lab5Tree.search(37));
-
-    // Step 9 - Using the path() method, display the path from the root to 2
-       System.out.print("Path from root to 2: ");
-       for (var node : lab5Tree.path(2)) {
-       System.out.print(node.element + " ");
-    }
-       System.out.println();
-
-    // Step 10 - Display the path from the root to 34
-       System.out.print("Path from root to 34: ");
-       for (var node : lab5Tree.path(34)) {
-       System.out.print(node.element + " ");
-    }
-       System.out.println();
   }
 }
